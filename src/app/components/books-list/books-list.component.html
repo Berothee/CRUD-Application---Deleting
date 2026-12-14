@@ -1,0 +1,47 @@
+<div class="container">
+  <h2 class="text-center mt-4 mb-4">Books List</h2>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped">
+
+      <thead class="table-dark">
+        <tr>
+          <th scope="col">Id</th>
+          <th scope="col">ISBN</th>
+          <th scope="col">Title</th>
+          <th scope="col">Author</th>
+          <th scope="col">Description</th>
+          <th scope="col">Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let book of Books; let i = index">
+
+          <td>{{ book._id }}</td>
+          <td>{{ book.isbn }}</td>
+          <td>{{ book.title }}</td>
+          <td>{{ book.author }}</td>
+          <td>{{ book.description }}</td>
+
+          <td>
+            <button
+              type="button"
+              class="btn btn-danger btn-sm"
+              (click)="delete(book._id, i)">
+              Delete
+            </button>
+          </td>
+
+        </tr>
+
+        <tr *ngIf="Books.length === 0">
+          <td colspan="6" class="text-center">
+            No books available.
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+</div>
